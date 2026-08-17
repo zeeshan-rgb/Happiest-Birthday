@@ -1,0 +1,1511 @@
+/*
+ * ═══════════════════════════════════════════════════════════════
+ * CHAPTERS CSS — Maheen Juveria Edition
+ * Soft Blush Pink, Red & White Dreamy Aesthetic
+ * Perfectly Centered & Responsive Typography
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+/* ─── Base Chapter Layout ─────────────────────────────────── */
+.chapter {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 50%, #FFD1DC 100%);
+  text-align: center;
+}
+
+.chapter-content {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Three.js canvas container */
+.chapter-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+}
+
+.chapter-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+
+/* ─── Chapter 1: Heart Awakening ───────────────────────────── */
+#chapter-1 {
+  background: radial-gradient(circle at center, #FFF5F7 0%, #FFE6EA 70%, #FFD1DC 100%);
+  min-height: 100vh;
+}
+
+#chapter-1 .chapter-message {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 600;
+  color: #7A1C30;
+  opacity: 1;
+  text-align: center;
+  line-height: 1.4;
+  max-width: 800px;
+  margin: 0 auto;
+  text-shadow: 0 4px 20px rgba(230, 57, 70, 0.15);
+}
+
+.ch1-greeting-gif {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  margin-bottom: 0.4rem;
+  filter: drop-shadow(0 4px 10px rgba(230, 57, 70, 0.25));
+}
+
+
+/* ─── Chapter 2: Written in Stars for Maheen ──────────────── */
+#chapter-2 {
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 50%, #FFD1DC 100%);
+  min-height: 300vh;
+  padding-top: 5vh;
+}
+
+.constellation-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.constellation-message {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 400;
+  color: #7A1C30;
+  text-align: center;
+  line-height: 1.6;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 1;
+  letter-spacing: 0.01em;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  text-shadow: 0 2px 12px rgba(255, 107, 139, 0.2);
+}
+
+.constellation-message .char {
+  color: #E63946;
+  text-shadow: 0 0 8px rgba(230, 57, 70, 0.3);
+}
+
+
+/* ─── Chapter 3: A Garden of Dreams ───────────────────────── */
+#chapter-3 {
+  background: linear-gradient(180deg, #FFE6EA 0%, #FFD1DC 50%, #FFF0F3 100%);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.garden-message {
+  position: relative;
+  z-index: var(--z-content);
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 600;
+  color: #7A1C30;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 1;
+  text-shadow: 0 2px 15px rgba(255, 117, 143, 0.3);
+}
+
+/* ─── 3D Bouquets ───────────────────────────────────────── */
+.bouquet-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 800px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.bouquet {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: bouquetFloat 4s ease-in-out infinite alternate;
+}
+
+.bouquet svg {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+}
+
+@keyframes bouquetFloat {
+  0%   { transform: translateY(0) rotateY(0deg) rotateX(5deg); }
+  50%  { transform: translateY(-12px) rotateY(8deg) rotateX(-3deg); }
+  100% { transform: translateY(-6px) rotateY(-5deg) rotateX(4deg); }
+}
+
+
+/* ─── Chapter 4: Wishes Taking Flight ─────────────────────── */
+#chapter-4 {
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 50%, #FFC2D1 100%);
+  min-height: 200vh;
+  overflow: hidden;
+}
+
+.lantern-wish {
+  position: absolute;
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  color: #E63946;
+  opacity: 1;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(255, 133, 161, 0.4);
+  white-space: nowrap;
+}
+
+/* ─── Airplane ───────────────────────────────────────────── */
+.airplane-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.airplane {
+  position: absolute;
+  top: 15%;
+  width: clamp(170px, 24vw, 320px);
+  animation: airplaneFly 12s linear infinite;
+  z-index: 6;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.25));
+}
+
+.airplane svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes airplaneFly {
+  0%   { left: -20%; transform: rotate(-5deg); }
+  25%  { top: 12%; transform: rotate(2deg); }
+  50%  { top: 18%; left: 50%; transform: rotate(-3deg); }
+  75%  { top: 10%; transform: rotate(4deg); }
+  100% { left: 120%; transform: rotate(-2deg); }
+}
+
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+/* Hearts falling from the plane (replaces the old confetti squares) */
+.falling-heart {
+  position: absolute;
+  opacity: 0;
+  --drift: 0px;
+  animation: heartFall 4s ease-in forwards;
+}
+
+.falling-heart svg {
+  filter: drop-shadow(0 3px 6px rgba(230, 57, 70, 0.3));
+}
+
+@keyframes heartFall {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), 82vh) rotate(380deg) scale(0.5); }
+}
+
+
+/* ─── Chapter 5: Envelope Love Notes ──────────────────────── */
+#chapter-5 {
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 100%);
+  min-height: 100vh;
+}
+
+.envelope-carousel {
+  position: relative;
+  width: clamp(340px, 85vw, 580px);
+  height: clamp(380px, 75vw, 480px);
+  margin: 1.5rem auto 0 auto;
+  perspective: 1000px;
+}
+
+/* Envelope wrapper */
+.envelope-wrapper {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s;
+}
+
+.envelope-wrapper.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Envelope body */
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.envelope-body {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  /* Must equal exactly (100% - flap height) so the body's top edge meets
+     the flap's apex with zero gap and zero overlap. The flap is 40% tall,
+     so this has to be 60% — it was 75%, which made the body's top edge
+     sit 15% ABOVE the flap's apex, so the flap's tapering triangle sat
+     awkwardly overlapping/inside the body's straight top border instead
+     of cleanly meeting it — the "not aligned properly" look. */
+  height: 60%;
+  background: linear-gradient(145deg, #fff5f7 0%, #ffe6ea 100%);
+  border: 2.5px solid #FF758F;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 12px 35px rgba(230, 57, 70, 0.15);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(145deg, #ffd1dc 0%, #ffb6c1 100%);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  border: 2px solid #FF758F;
+  transform-origin: top center;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backface-visibility: hidden;
+  z-index: 3;
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-seal {
+  position: absolute;
+  /* must sit exactly where the flap's point meets the body — the flap
+     is 40% tall, so its clip-path point lands at the 40% mark, not 25% */
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #FF758F 0%, #E63946 60%, #900C3F 100%);
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: white;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.envelope.opened .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.envelope-seal::after {
+  content: '♥';
+}
+
+/* Letter that slides out — must sit ABOVE the opaque envelope body/flap/
+   seal (z-index 2-4) or it opens invisibly behind them. That mismatch was
+   the reason clicking an envelope never appeared to reveal anything.
+   Shaped into a heart via the shared #heartCardClip (see _buildEnvelopes)
+   instead of a plain rounded rectangle. It's kept square (aspect-ratio
+   1/1) so the clip isn't stretched/squashed out of heart proportions —
+   the text itself lives in .envelope-letter-inner, inset well clear of
+   the heart's top cleft and bottom point so nothing gets clipped. */
+.envelope-letter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(95%, 400px);
+  aspect-ratio: 1 / 1;
+  clip-path: url(#heartCardClip);
+  background: #FFFFFF;
+  box-sizing: border-box;
+  transform: translate(-50%, calc(-50% + 60%));
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s, opacity 0.6s 0.3s;
+  z-index: 6;
+  /* box-shadow ignores clip-path and would show a rectangular shadow
+     around a heart-shaped card — drop-shadow follows the clipped alpha
+     shape instead. */
+  filter: drop-shadow(0 10px 22px rgba(122, 28, 48, 0.25));
+}
+
+.envelope.opened .envelope-letter {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+.envelope-letter-inner {
+  position: absolute;
+  /* Generous safe zone that keeps all text well within the heart's
+     widest region — top is pushed down past the cleft, bottom stays
+     above the point, and sides are inset past the curves. */
+  top: 26%;
+  left: 14%;
+  right: 14%;
+  bottom: 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: visible;
+}
+
+.envelope-letter-title {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: #E63946;
+  line-height: 1.15;
+  margin-bottom: 0.3rem;
+  flex-shrink: 0;
+}
+
+.envelope-letter-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 1.1vw, 0.72rem);
+  color: #4A1525;
+  line-height: 1.35;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  flex-shrink: 1;
+}
+
+.envelope-letter-quote {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(0.75rem, 1.4vw, 0.92rem);
+  color: #FF4D6D;
+  font-weight: 600;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+/* Little cute-gif accent that peeks out once the envelope is opened */
+.envelope-cute-gif {
+  position: absolute;
+  top: -20px;
+  right: -12px;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  z-index: 7;
+  opacity: 0;
+  transform: scale(0.4) rotate(-10deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s, opacity 0.5s 0.5s;
+  filter: drop-shadow(0 6px 14px rgba(230, 57, 70, 0.3));
+  pointer-events: none;
+}
+
+.envelope.opened .envelope-cute-gif {
+  opacity: 1;
+  transform: scale(1) rotate(-6deg);
+}
+
+/* Popping Hearts from envelope */
+.popping-heart {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  animation: heartPopOut 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.popping-heart svg {
+  filter: drop-shadow(0 4px 8px rgba(230, 57, 70, 0.3));
+}
+
+@keyframes heartPopOut {
+  0%   { opacity: 1; transform: scale(0) translateY(0) rotate(0deg); }
+  40%  { opacity: 1; transform: scale(1.3) translateY(-40px) rotate(-15deg); }
+  70%  { opacity: 0.8; transform: scale(1) translateY(-80px) rotate(10deg); }
+  100% { opacity: 0; transform: scale(0.5) translateY(-150px) rotate(-20deg); }
+}
+
+.book-nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  z-index: var(--z-content);
+}
+
+.book-nav-btn {
+  padding: 0.6rem 1.8rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #E63946;
+  background: #FFFFFF;
+  border: 2px solid #FF758F;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 15px rgba(230, 57, 70, 0.12);
+}
+
+.book-nav-btn:hover {
+  background: #E63946;
+  color: #FFFFFF;
+}
+
+.book-nav-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+
+/* ─── Chapter 6: 18 Hearts of Compliments (Heart Shape) ────── */
+#chapter-6 {
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 100%);
+  min-height: 100vh;
+}
+
+.hearts-grid {
+  position: relative;
+  width: clamp(320px, 70vw, 500px);
+  height: clamp(320px, 70vw, 500px);
+  margin: 2rem auto 0 auto;
+}
+
+/* Real SVG heart instead of the border-radius+rotate(-45deg) trick,
+   which reads as a rounded shield/pick rather than a heart (same fix
+   applied to the gift box). `color` drives the SVG's fill via
+   currentColor so the existing hover/opened states still just work. */
+.compliment-heart {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  color: #E63946;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 5px 10px rgba(230, 57, 70, 0.35));
+  transition: transform 0.3s var(--ease-spring), color 0.3s, filter 0.3s;
+}
+
+.compliment-heart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.compliment-heart:hover {
+  transform: scale(1.3);
+  color: #FF4D6D;
+  filter: drop-shadow(0 7px 16px rgba(230, 57, 70, 0.5));
+}
+
+.compliment-heart.opened {
+  color: #FF758F;
+  filter: drop-shadow(0 0 10px rgba(255, 117, 143, 0.7));
+}
+
+.compliment-heart-num {
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* Modal Popup for Compliment */
+.compliment-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  z-index: var(--z-modal);
+  background: #FFFFFF;
+  border: 2.5px solid #FF758F;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  max-width: 500px;
+  width: 90vw;
+  box-shadow: 0 15px 50px rgba(230, 57, 70, 0.25);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.compliment-modal.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.compliment-modal-text {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  color: #7A1C30;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.compliment-modal-close {
+  padding: 0.5rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #E63946;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.compliment-modal-close:hover {
+  background: #FF4D6D;
+}
+
+
+/* ─── Chapter 7: Blooming Tree of Maheen ──────────────────── */
+#chapter-7 {
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 50%, #FFD1DC 100%);
+  min-height: 100vh;
+}
+
+.tree-instruction {
+  position: relative;
+  z-index: var(--z-content);
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  color: #7A1C30;
+  text-align: center;
+  margin: 0 auto 1.5rem auto;
+  animation: cakeInstructPulse 2s ease-in-out infinite;
+}
+
+.tree-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  /* The tree graphic is bottom-anchored and can be up to 380px wide,
+     ~507px tall (300x400 viewBox). A flat 75vh could be shorter than
+     that on a short/laptop-height viewport, so the graphic overflowed
+     upward past the container's own top edge, straight into the
+     instruction text above it. max() guarantees enough room regardless
+     of viewport height. */
+  height: max(75vh, 560px);
+  margin: 0 auto;
+}
+
+/* Ambient falling petals — spans the whole chapter (not just the tree
+   box) so they can drift well past the tree's own height, same as the
+   Chapter 4 falling hearts. */
+.tree-petal-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 500px;
+  z-index: 2;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -20px;
+  opacity: 0;
+  --petal-drift: 0px;
+  --petal-spin: 360deg;
+  animation: petalFall linear forwards;
+  transform-style: preserve-3d;
+}
+
+@keyframes petalFall {
+  0%   { opacity: 0; transform: translate(0, 0) rotateX(0deg) rotateZ(0deg); }
+  10%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--petal-drift), 78vh) rotateX(540deg) rotateZ(var(--petal-spin)); }
+}
+
+.tree-leaf {
+  position: absolute;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-spring);
+  z-index: var(--z-content);
+  border-radius: 50% 50% 0 50% !important;
+  box-shadow: 0 3px 10px rgba(230, 57, 70, 0.3);
+}
+
+.tree-leaf:hover {
+  transform: scale(1.5) !important;
+  filter: brightness(1.2);
+  z-index: 50;
+}
+
+.tree-leaf-text {
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4A1525;
+  background: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid #FF758F;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 15px rgba(230, 57, 70, 0.2);
+  transition: opacity 0.3s;
+}
+
+.tree-leaf.active .tree-leaf-text {
+  opacity: 1;
+}
+
+/* ─── Tree Blossoms (canopy-constrained, replaces old scatter) ──── */
+.tree-blossom {
+  position: absolute;
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  animation: blossomSway 3.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 3px 7px rgba(122, 28, 48, 0.28));
+  transition: filter 0.25s ease;
+}
+
+.tree-blossom:hover {
+  filter: drop-shadow(0 6px 12px rgba(122, 28, 48, 0.4)) brightness(1.12);
+}
+
+.tree-blossom:hover svg {
+  transform: scale(1.35);
+}
+
+.tree-blossom svg {
+  display: block;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+@keyframes blossomSway {
+  0%   { transform: translate(-50%, -50%) rotate(-4deg); }
+  100% { transform: translate(-50%, -50%) rotate(4deg); }
+}
+
+.tree-blossom-text {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 140px;
+  max-width: 200px;
+  padding: 8px 14px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4A1525;
+  background: #FFFFFF;
+  border: 1.5px solid #FF758F;
+  border-radius: 14px;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 15px rgba(230, 57, 70, 0.2);
+  transition: opacity 0.3s ease;
+  z-index: 60;
+}
+
+.tree-blossom.active .tree-blossom-text {
+  opacity: 1;
+}
+
+
+/* ─── Chapter 8: Flower Field for Maheen (3D Lilies) ──────── */
+#chapter-8 {
+  background: linear-gradient(180deg, #FFE6EA 0%, #FFD1DC 50%, #FFF5F7 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.flower-field-message {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 600;
+  color: #7A1C30;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 2rem auto;
+  opacity: 1;
+  text-shadow: 0 2px 15px rgba(255, 117, 143, 0.3);
+}
+
+/* Chapter 8's own .chapter-content is let go all the way to 100% width
+   (overriding the site-wide 900px cap) so the flower field below can
+   just be a plain width:100% block — no vw/negative-margin "full bleed"
+   trick needed, which is what left an unpredictable gap down one side
+   depending on how it interacted with the flex-centered parent. The
+   message text keeps its own comfortable reading width independently
+   (see .flower-field-message below). */
+#chapter-8 .chapter-content {
+  max-width: 100%;
+  width: 100%;
+}
+
+/* 3D Lily Flower Field — a relatively-positioned band *below* the
+   message (not absolutely pinned to the bottom of .chapter-content),
+   so it can no longer climb up and overlap the text. Flowers are placed
+   with left/bottom percentages instead of a single-row flexbox, so all
+   of them stay visible instead of overflowing off-screen. */
+.flower-field-container {
+  position: relative;
+  width: 100%;
+  margin-top: 2.5rem;
+  height: 260px;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 600px;
+}
+
+.lily-flower {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: lilySway 4s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+}
+
+.lily-flower svg {
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+  transform: rotateX(15deg) rotateY(var(--lily-rotate, 0deg));
+  transition: transform 0.5s;
+}
+
+.lily-stem {
+  width: 3px;
+  background: linear-gradient(to bottom, #6B8E4E, #4A7C59);
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+
+.lily-leaf {
+  position: absolute;
+  bottom: 20%;
+  transform-origin: bottom center;
+}
+
+@keyframes lilySway {
+  0%   { transform: rotate(-3deg) translateZ(0); }
+  50%  { transform: rotate(1deg) translateZ(5px); }
+  100% { transform: rotate(3deg) translateZ(0); }
+}
+
+
+/* ─── Chapter 9: Fireworks for Maheen ─────────────────────── */
+#chapter-9 {
+  background: linear-gradient(180deg, #2a0a1a 0%, #1a0510 50%, #0d020a 100%);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.fireworks-message {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: #FFD1DC;
+  text-align: center;
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-content);
+  opacity: 1;
+  width: 90%;
+  max-width: 800px;
+  text-shadow: 0 0 15px rgba(255, 117, 143, 0.5);
+}
+
+.fireworks-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.firework-burst {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fwBurst 1.5s ease-out forwards;
+}
+
+@keyframes fwBurst {
+  0%   { opacity: 1; transform: scale(1) translate(0, 0); }
+  60%  { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(0.3) translate(var(--fw-x), var(--fw-y)); }
+}
+
+
+/* ─── Chapter 10: Grand Finale for Maheen & Juveria ───────── */
+#chapter-10 {
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 50%, #FFD1DC 100%);
+  min-height: 220vh;
+  padding-top: 80px;
+}
+
+/* Handwritten letter */
+.letter-container {
+  position: relative;
+  max-width: 600px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 3rem 2rem 2.5rem 2rem;
+  background: #FFFFFF;
+  border: 2.5px solid #FF758F;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(230, 57, 70, 0.15);
+  transform-origin: center bottom;
+  box-sizing: border-box;
+  opacity: 1;
+}
+
+.letter-seal {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+}
+
+.letter-text {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: #4A1525;
+  line-height: 2;
+  text-align: center;
+  font-weight: 600;
+}
+
+.letter-text p {
+  color: #4A1525;
+  opacity: 1;
+  margin-bottom: 0.6em;
+}
+
+.final-message {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: #E63946;
+  text-align: center;
+  margin-top: 3rem;
+  opacity: 1;
+  text-shadow: 0 4px 25px rgba(230, 57, 70, 0.25);
+}
+
+/* ─── 3D Moon ─────────────────────────────────────────────── */
+.moon {
+  position: relative;
+  width: clamp(110px, 18vw, 180px);
+  height: clamp(110px, 18vw, 180px);
+  border-radius: 50%;
+  margin: 0 auto 2rem auto;
+  opacity: 1;
+  z-index: var(--z-content);
+}
+
+.moon-3d {
+  /* True moonlight palette — soft silver/cream/grey instead of pink —
+     and no rotation. moonRotate used rotateY with no perspective on an
+     ancestor, which just squashed the flat gradient back and forth each
+     cycle and read as an odd spinning swirl; dropped entirely so the
+     moon now sits calm and still, only breathing gently via moonGlow. */
+  background: radial-gradient(
+    circle at 35% 35%,
+    #FFFFFF 0%,
+    #F5F3EC 22%,
+    #E7E2D2 48%,
+    #C9C2AA 75%,
+    #A9A28C 100%
+  );
+  box-shadow:
+    0 0 40px rgba(255, 250, 235, 0.55),
+    0 0 80px rgba(230, 220, 190, 0.3),
+    inset -15px -10px 30px rgba(120, 110, 90, 0.25),
+    inset 5px 5px 15px rgba(255, 255, 255, 0.5);
+  transform-style: preserve-3d;
+  animation: moonGlow 4s ease-in-out infinite alternate;
+}
+
+.moon-3d::before {
+  content: '';
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background: rgba(150, 140, 118, 0.32);
+  top: 20%;
+  left: 25%;
+  box-shadow:
+    35px 15px 0 8px rgba(150, 140, 118, 0.28),
+    10px 35px 0 12px rgba(140, 130, 108, 0.22),
+    -5px 20px 0 6px rgba(155, 145, 123, 0.26);
+}
+
+.moon-3d::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 50px rgba(240, 232, 205, 0.45);
+  animation: moonHalo 3s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+  0%   { box-shadow: 0 0 40px rgba(255, 250, 235, 0.55), 0 0 80px rgba(230, 220, 190, 0.3), inset -15px -10px 30px rgba(120, 110, 90, 0.25), inset 5px 5px 15px rgba(255, 255, 255, 0.5); }
+  100% { box-shadow: 0 0 60px rgba(255, 250, 235, 0.75), 0 0 120px rgba(230, 220, 190, 0.4), inset -15px -10px 30px rgba(120, 110, 90, 0.3), inset 5px 5px 15px rgba(255, 255, 255, 0.6); }
+}
+
+@keyframes moonHalo {
+  0%   { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* Wax seal */
+.wax-seal {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #FF758F 0%, #E63946 60%, #900C3F 100%);
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wax-seal::after {
+  content: '♥';
+  font-size: 1.6rem;
+  color: white;
+}
+
+/* ─── 3D Chocolate Cake ──────────────────────────────────── */
+.cake-section {
+  margin: 3rem auto;
+  text-align: center;
+  /* Ensure the instruction text and the cake (with its topper that
+     extends above the cake's own box via bottom:108%) don't overlap.
+     The topper can climb ~30% of the cake's height above it; the
+     extra padding-top gives clear breathing room. */
+  padding-top: 2.5rem;
+}
+
+.cake-instruction {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: #7A1C30;
+  margin-bottom: 2.5rem;
+  animation: cakeInstructPulse 2s ease-in-out infinite;
+  position: relative;
+  z-index: 6;
+}
+
+@keyframes cakeInstructPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.cake-3d {
+  position: relative;
+  width: clamp(200px, 40vw, 300px);
+  height: clamp(220px, 45vw, 330px);
+  margin: 0 auto;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  perspective: 800px;
+  transition: transform 0.3s;
+}
+
+.cake-3d:hover {
+  transform: scale(1.05) rotateY(5deg);
+}
+
+.cake-3d:active {
+  transform: scale(0.98);
+}
+
+.cake-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px 12px 8px 8px;
+  box-shadow:
+    inset 0 -8px 15px rgba(0, 0, 0, 0.2),
+    inset 0 4px 8px rgba(255, 255, 255, 0.1),
+    0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.cake-layer-1 {
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(180deg, #5C3317 0%, #3E1F0D 100%);
+}
+
+.cake-layer-2 {
+  bottom: 33%;
+  width: 82%;
+  height: 30%;
+  background: linear-gradient(180deg, #6B3A1F 0%, #4A2512 100%);
+}
+
+.cake-layer-3 {
+  bottom: 60%;
+  width: 65%;
+  height: 25%;
+  background: linear-gradient(180deg, #7A4428 0%, #5C3317 100%);
+}
+
+.cake-frosting {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 12px;
+  border-radius: 0 0 50% 50%;
+  z-index: 2;
+}
+
+.cake-frosting-1 {
+  bottom: 33%;
+  width: 104%;
+  background: linear-gradient(90deg, #D2691E, #CD853F, #D2691E);
+}
+
+.cake-frosting-2 {
+  bottom: 60%;
+  width: 86%;
+  background: linear-gradient(90deg, #D2691E, #CD853F, #D2691E);
+}
+
+.cake-frosting-3 {
+  bottom: 82%;
+  width: 68%;
+  background: linear-gradient(90deg, #D2691E, #CD853F, #D2691E);
+}
+
+.cake-drip {
+  position: absolute;
+  width: 10px;
+  background: linear-gradient(to bottom, #D2691E, #CD853F);
+  border-radius: 0 0 50% 50%;
+  z-index: 3;
+}
+
+.cake-candle {
+  position: absolute;
+  bottom: 84%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 40px;
+  background: linear-gradient(90deg, #FF758F, #E63946, #FF758F);
+  border-radius: 3px;
+  z-index: 4;
+}
+
+.cake-flame {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(ellipse at bottom, #FFD700 0%, #FF8C00 40%, #FF4500 70%, transparent 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: candleFlicker 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes candleFlicker {
+  0%   { transform: translateX(-50%) scaleY(1) scaleX(1) rotate(-3deg); }
+  50%  { transform: translateX(-50%) scaleY(1.15) scaleX(0.9) rotate(2deg); }
+  100% { transform: translateX(-50%) scaleY(0.95) scaleX(1.05) rotate(-1deg); }
+}
+
+.cake-topper {
+  position: absolute;
+  /* Was bottom:88%, which sat right in the candle flame's flicker zone
+     (flame sits on top of an 84%-tall candle, so it occupies roughly
+     84-96%) — the topper text and the flame were overlapping/colliding
+     instead of reading as two separate, deliberately placed pieces.
+     Pushed clear above both. */
+  bottom: 108%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-calligraphy);
+  font-size: 1.8rem;
+  color: #D4AF37;
+  text-shadow: 0 2px 8px rgba(212, 175, 55, 0.5);
+  z-index: 5;
+  white-space: nowrap;
+}
+
+/* ─── Cake Celebration Overlay ───────────────────────────── */
+.cake-celebration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 2, 5, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  /* Was 0.8s, but the MJ text starts its own reveal only 500ms after
+     .active is added (see _setupCakeCelebration) — for the first
+     0-800ms both this backdrop AND the MJ text were simultaneously
+     mid-fade, letting the page underneath (and "Click the cake..")
+     show faintly through the still-transparent backdrop while MJ was
+     ALSO becoming visible on top of it, reading as a garbled overlap.
+     Sped up so the backdrop is fully opaque well before MJ starts. */
+  transition: opacity 0.3s;
+}
+
+.cake-celebration-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#cake-fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.mj-background {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-calligraphy);
+  color: transparent;
+  background: linear-gradient(135deg, #FF4D6D, #D4AF37, #FF758F);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  z-index: 2;
+  animation: none;
+  text-shadow: none;
+  filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.3));
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Smaller "Happy Birthday" line sitting above the giant MJ monogram —
+   the monogram alone used to fill this overlay; now it reads as a
+   full "Happy Birthday MJ" instead of just the two initials. */
+.mj-background-sub {
+  display: block;
+  font-size: clamp(1.3rem, 4vw, 2.6rem);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.15em;
+}
+
+.mj-background-main {
+  display: block;
+  font-size: clamp(6rem, 20vw, 16rem);
+  line-height: 0.9;
+}
+
+.mj-background.visible {
+  animation: mjReveal 2s ease-out forwards;
+}
+
+/* Every step must repeat the translate(-50%,-50%) centering from the
+   base rule — a keyframe's `transform` replaces the whole property, so
+   omitting it (as before) silently dropped the centering the instant
+   `.visible` was added, leaving the text positioned by its top-left
+   corner instead of centered, which read as "shifted up/cut off". */
+@keyframes mjReveal {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  50%  { opacity: 0.4; }
+  100% { opacity: 0.25; transform: translate(-50%, -50%) scale(1); }
+}
+
+.birthday-compliment-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  border: 3px solid #FF758F;
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  max-width: 550px;
+  width: 90vw;
+  text-align: center;
+  transform: scale(0.8) translateY(40px);
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 20px 60px rgba(230, 57, 70, 0.3);
+}
+
+.birthday-compliment-card.visible {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.compliment-title {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #E63946;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 2px 10px rgba(230, 57, 70, 0.2);
+}
+
+.compliment-gif {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  margin: -0.5rem auto 1.2rem auto;
+  filter: drop-shadow(0 6px 14px rgba(230, 57, 70, 0.3));
+}
+
+.compliment-body {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: #4A1525;
+  line-height: 1.9;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.compliment-close-btn {
+  padding: 0.8rem 2.5rem;
+  font-family: var(--font-calligraphy);
+  font-size: 1.2rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #E63946, #FF4D6D);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+}
+
+.compliment-close-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 30px rgba(230, 57, 70, 0.4);
+}
+
+
+/* ─── Chapter 10: Heart-Shaped Gift Box ───────────────────── */
+.heart-gift-wrap {
+  margin: 3rem auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heart-gift-instruction {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  color: #7A1C30;
+  margin-bottom: 1.2rem;
+  animation: cakeInstructPulse 2s ease-in-out infinite;
+}
+
+/* A real vector heart (see the inline SVG built in bundle.js) instead of
+   the old border-radius+rotate(-45deg) hack. That hack rotated its ribbon
+   pseudo-elements along with the box, turning the intended vertical +
+   horizontal ribbon into a diagonal "X" and reading as a shield/diamond
+   rather than a heart — this version can't drift out of shape because the
+   ribbon and bow are drawn as real coordinates inside the SVG itself. */
+.heart-gift-box {
+  position: relative;
+  width: clamp(90px, 16vw, 130px);
+  height: clamp(90px, 16vw, 130px);
+  cursor: pointer;
+  filter: drop-shadow(0 10px 22px rgba(230, 57, 70, 0.35));
+  transition: transform 0.35s var(--ease-spring), filter 0.35s;
+}
+
+.heart-gift-svg {
+  display: block;
+  overflow: visible;
+}
+
+.heart-gift-box:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 14px 30px rgba(230, 57, 70, 0.5));
+}
+
+.heart-gift-box.opened {
+  animation: giftBoxOpen 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  cursor: default;
+}
+
+@keyframes giftBoxOpen {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35); filter: drop-shadow(0 14px 30px rgba(230, 57, 70, 0.5)) brightness(1.3); }
+  70%  { transform: scale(0.85); }
+  100% { transform: scale(1.08); filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)); }
+}
+
+.heart-gift-hint {
+  margin-top: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #B0455A;
+  letter-spacing: 0.02em;
+}
+
+/* Reveal modal */
+.gift-reveal-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(74, 21, 37, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.gift-reveal-modal.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.gift-reveal-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 3px solid #FF758F;
+  border-radius: 24px;
+  padding: 2.5rem 2.2rem;
+  max-width: 520px;
+  width: 90vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  text-align: center;
+  transform: scale(0.85) translateY(30px);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 25px 70px rgba(230, 57, 70, 0.35);
+}
+
+.gift-reveal-modal.active .gift-reveal-card {
+  transform: scale(1) translateY(0);
+}
+
+.gift-reveal-heart {
+  font-size: 2.6rem;
+  color: #E63946;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 4px 14px rgba(230, 57, 70, 0.3);
+}
+
+.gift-reveal-title {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: #E63946;
+  margin-bottom: 1.2rem;
+}
+
+.gift-reveal-compliment {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  color: #7A1C30;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+.gift-reveal-message {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  color: #4A1525;
+  line-height: 1.85;
+  margin-bottom: 1.8rem;
+}
+
+.gift-reveal-close {
+  padding: 0.75rem 2.3rem;
+  font-family: var(--font-calligraphy);
+  font-size: 1.15rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #E63946, #FF4D6D);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+}
+
+.gift-reveal-close:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 30px rgba(230, 57, 70, 0.4);
+}

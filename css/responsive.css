@@ -1,0 +1,275 @@
+/*
+ * ═══════════════════════════════════════════════════════════════
+ * RESPONSIVE CSS
+ * Mobile-first breakpoints, touch-friendly sizing,
+ * canvas resolution scaling, and typography adjustment.
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+/* ─── Small Mobile (< 480px) ──────────────────────────────── */
+@media (max-width: 479px) {
+  .chapter {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .chapter-content {
+    padding: 0 var(--space-sm);
+  }
+
+  /* Simplify controls for small screens */
+  .chapter-progress {
+    display: none;
+  }
+
+  .ui-controls {
+    top: var(--space-sm);
+    right: var(--space-sm);
+  }
+
+  /* Memory book */
+  .memory-book {
+    width: 90vw;
+    height: 70vh;
+  }
+
+  .book-page {
+    padding: var(--space-md);
+  }
+
+  .book-page-image {
+    width: 60%;
+    height: auto;
+    aspect-ratio: 4/3;
+  }
+
+  /* Teddy companion — smaller on mobile */
+  .teddy-companion {
+    bottom: var(--space-sm);
+    right: var(--space-sm);
+  }
+
+  .teddy-companion .teddy-bear {
+    width: 66px;
+    height: 75px;
+  }
+
+  .teddy-speech {
+    min-width: 140px;
+    max-width: 200px;
+    font-size: 0.75rem;
+  }
+
+  /* Letter */
+  .letter-container {
+    padding: var(--space-lg) var(--space-md);
+    margin: 0 var(--space-sm);
+  }
+
+  .letter-text {
+    font-size: 0.9rem;
+  }
+
+  /* Scroll prompt */
+  .scroll-prompt {
+    bottom: var(--space-md);
+  }
+}
+
+
+/* ─── Standard Mobile (480px–767px) ───────────────────────── */
+@media (min-width: 480px) and (max-width: 767px) {
+  .chapter {
+    padding: var(--space-md) var(--space-md);
+  }
+
+  .chapter-progress {
+    display: none;
+  }
+
+  .memory-book {
+    width: 80vw;
+    height: 60vh;
+  }
+
+  .teddy-companion {
+    bottom: var(--space-md);
+    right: var(--space-md);
+  }
+
+  .letter-container {
+    padding: var(--space-lg);
+    margin: 0 var(--space-md);
+  }
+}
+
+
+/* ─── Tablet (768px–1023px) ───────────────────────────────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .chapter-dot::after {
+    display: none; /* Hide tooltips on tablet */
+  }
+
+  .memory-book {
+    width: 60vw;
+    max-width: 500px;
+  }
+}
+
+
+/* ─── Desktop (1024px–1439px) ─────────────────────────────── */
+@media (min-width: 1024px) {
+  .chapter {
+    padding: var(--space-xl) var(--content-padding);
+  }
+
+  /* Show progress dots */
+  .chapter-progress {
+    display: flex;
+  }
+}
+
+
+/* ─── Large Desktop (1440px+) ─────────────────────────────── */
+@media (min-width: 1440px) {
+  .chapter-content {
+    max-width: 900px;
+  }
+
+  .memory-book {
+    width: 600px;
+    height: 450px;
+  }
+
+  .letter-container {
+    max-width: 600px;
+    padding: var(--space-2xl) var(--space-xl);
+  }
+}
+
+
+/* ─── Touch Device Adaptations ────────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  .ui-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .chapter-dot {
+    width: 12px;
+    height: 12px;
+    margin: 4px 0;
+  }
+
+  .book-nav-btn {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: 1rem;
+  }
+
+  /* Remove hover effects on touch */
+  .teddy-bear:hover {
+    transform: none;
+  }
+
+  .btn-begin:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-begin:hover::before {
+    opacity: 0;
+  }
+
+  /* Cursor effects replaced with touch ripple */
+  #chapter-1 {
+    cursor: default;
+  }
+
+  #chapter-6 {
+    cursor: default;
+  }
+
+  /* Magnetic buttons disabled on touch */
+  .magnetic {
+    transition: none !important;
+  }
+}
+
+
+/* ─── High DPI Screens ────────────────────────────────────── */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .loading-bar-container {
+    height: 1px;
+  }
+}
+
+
+/* ─── Landscape Mobile ────────────────────────────────────── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .chapter {
+    min-height: auto;
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .memory-book {
+    height: 80vh;
+    width: auto;
+    aspect-ratio: 3/4;
+  }
+
+  .loading-title {
+    font-size: 1.5rem;
+  }
+
+  .teddy-companion {
+    bottom: var(--space-xs);
+    right: var(--space-sm);
+  }
+
+  .teddy-companion .teddy-bear {
+    width: 52px;
+    height: 60px;
+  }
+}
+
+
+/* ─── Ultra-Wide Screens ──────────────────────────────────── */
+@media (min-width: 2560px) {
+  :root {
+    font-size: 18px;
+  }
+
+  .chapter-content {
+    max-width: 1000px;
+  }
+}
+
+
+/* ─── Print (accessibility) ───────────────────────────────── */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .chapter-canvas,
+  .chapter-overlay-canvas,
+  .ui-controls,
+  .chapter-progress,
+  .teddy-companion,
+  .teddy-bear,
+  #loading-screen {
+    display: none !important;
+  }
+
+  .chapter {
+    min-height: auto;
+    page-break-after: always;
+    background: none !important;
+  }
+
+  .letter-container {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
