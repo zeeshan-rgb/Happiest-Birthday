@@ -15,9 +15,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* "safe" center: chapters whose content (title + instruction + a
+     large heart-grid/field, etc.) ends up taller than the viewport
+     were centering anyway, which let them overflow symmetrically past
+     BOTH the top and bottom — pushing a title up underneath the fixed
+     chapter-progress nav bar. "safe" falls back to top-alignment only
+     when centering would actually overflow, so short chapters look
+     identical and only the tall ones stop colliding with the nav. */
+  justify-content: safe center;
   overflow-x: hidden;
-  padding: 3rem 1.5rem;
+  /* Extra top padding (was a flat 3rem all round) gives the safe-center
+     fallback above a guaranteed gap under the fixed nav pill instead of
+     starting flush against it. */
+  padding: 5rem 1.5rem 3rem;
   background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 50%, #FFD1DC 100%);
   text-align: center;
 }
@@ -47,6 +57,104 @@
   width: 100% !important;
   height: 100% !important;
   display: block;
+}
+
+/* ─── Atmospheric Photo Backgrounds ───────────────────────────
+   Five chapters each get a themed photographic backdrop, layered in
+   as a pure-CSS ::before (no DOM/JS changes, so nothing existing can
+   break). Sits at z-index:0, same as .chapter-canvas but earlier in
+   paint order (::before is always painted first), so it stays behind
+   both the particle canvas and the real content. pointer-events:none
+   keeps every click/tap target completely unaffected.
+
+   First pass stacked a near-opaque gradient (up to 90%) INSIDE the
+   same background-image as the photo, then ALSO rendered that whole
+   composited layer at 30% element opacity — those two dampening
+   steps multiply, so the actual photo strength came out to roughly
+   4-5%, i.e. invisible. Second pass fixed the visibility but kept
+   background-size:cover — every one of these five source photos is
+   portrait or square, and a portrait/square image forced to "cover" a
+   wide landscape chapter has to be blown up until its width matches
+   the viewport, which pushes most of its height (and whatever the
+   actual subject is, like the "18" marquee) off the top/bottom edge
+   entirely. Photo layer now uses "contain" so the ENTIRE image is
+   always visible, letterboxed on the sides — those margins simply
+   reveal the chapter's own pink gradient sitting behind this
+   pseudo-element, so it reads as a soft-framed photo rather than an
+   empty gap. The gradient-vignette layer stays sized to 100% 100% (it
+   has no "subject" to protect, so it can still stretch to fully tint
+   the whole section). */
+#chapter-2::before,
+#chapter-5::before,
+#chapter-6::before,
+#chapter-7::before,
+#chapter-9::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-position: center, center;
+  background-size: 100% 100%, contain;
+  pointer-events: none;
+  animation: bgPhotoDrift 30s ease-in-out infinite alternate;
+}
+
+/* Chapter 2 — "Written in Stars": the rose-heart wall backdrop, moved
+   here from Chapter 10 — its soft red/pink heart shapes glowing behind
+   the constellation text fit "written in the stars" just as well as
+   the finale, without needing a second dedicated chapter. */
+#chapter-2::before {
+  opacity: 0.5;
+  background-image:
+    radial-gradient(ellipse 75% 65% at center, rgba(255,241,244,0.62) 0%, rgba(255,230,234,0.35) 50%, rgba(255,220,228,0.12) 100%),
+    url('../assets/images/bg-rose-heart-wall.jpg');
+}
+
+/* Chapter 6 — "18 Hearts for Juveria": the black/gold 18 marquee — a
+   much more direct match here than Chapter 1 ever was, since this
+   chapter is literally built around the number 18. */
+#chapter-6::before {
+  opacity: 0.55;
+  background-image:
+    radial-gradient(ellipse 75% 65% at center, rgba(255,241,244,0.58) 0%, rgba(255,230,234,0.3) 50%, rgba(255,220,228,0.1) 100%),
+    url('../assets/images/bg-balloon-18-marquee.jpg');
+}
+
+/* Chapter 5 — "Garden of Love Notes": heart-shaped paper lanterns
+   strung through a dusk garden, echoing the envelopes' garden theme. */
+#chapter-5::before {
+  opacity: 0.68;
+  background-image:
+    radial-gradient(ellipse 75% 65% at center, rgba(255,241,244,0.5) 0%, rgba(255,230,234,0.25) 50%, rgba(255,220,228,0.08) 100%),
+    url('../assets/images/bg-garden-heart-lanterns.jpg');
+}
+
+/* Chapter 7 — "The Blooming Tree": cherry-blossom branches strung
+   with lanterns and cranes, a direct visual match for the tree. */
+#chapter-7::before {
+  opacity: 0.75;
+  background-image:
+    radial-gradient(ellipse 75% 65% at center, rgba(255,241,244,0.46) 0%, rgba(255,230,234,0.22) 50%, rgba(255,220,228,0.06) 100%),
+    url('../assets/images/bg-blossom-lanterns-cranes.jpg');
+}
+
+/* Chapter 9 — "A Celebration": already a dark, near-black chapter, so
+   this is the one spot the sky lanterns can glow at real strength —
+   a warm dark vignette instead of pink. */
+#chapter-9::before {
+  opacity: 0.85;
+  background-image:
+    radial-gradient(ellipse 75% 65% at center, rgba(13,2,10,0.5) 0%, rgba(26,5,16,0.25) 50%, rgba(13,2,10,0.1) 100%),
+    url('../assets/images/bg-sky-lanterns.jpg');
+}
+
+/* Starts fully "contained" (nothing cropped) and only breathes in
+   very slightly — a gentle Ken Burns drift rather than a zoom that
+   would slowly crop the subject back out again. */
+@keyframes bgPhotoDrift {
+  0%   { transform: scale(1) translate(0%, 0%); }
+  100% { transform: scale(1.05) translate(-1%, -1%); }
 }
 
 
@@ -248,6 +356,18 @@
 #chapter-5 {
   background: linear-gradient(180deg, #FFF5F7 0%, #FFE6EA 100%);
   min-height: 100vh;
+}
+
+.envelope-instruction {
+  position: relative;
+  z-index: var(--z-content);
+  font-family: var(--font-calligraphy);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  color: #7A1C30;
+  text-align: center;
+  max-width: 500px;
+  margin: 0.5rem auto 0 auto;
+  animation: cakeInstructPulse 2s ease-in-out infinite;
 }
 
 .envelope-carousel {
@@ -504,9 +624,14 @@
 
 .hearts-grid {
   position: relative;
-  width: clamp(320px, 70vw, 500px);
-  height: clamp(320px, 70vw, 500px);
-  margin: 2rem auto 0 auto;
+  /* Trimmed from clamp(320px,70vw,500px) — title + instruction + a full
+     500px grid could run taller than a shorter browser window, which
+     (now that overflow falls back to top-alignment instead of
+     overflowing both ways) pushed the grid's bottom rows down into the
+     fixed "scroll to continue" prompt. */
+  width: clamp(280px, 58vw, 420px);
+  height: clamp(280px, 58vw, 420px);
+  margin: 1.5rem auto 0 auto;
 }
 
 /* Real SVG heart instead of the border-radius+rotate(-45deg) trick,

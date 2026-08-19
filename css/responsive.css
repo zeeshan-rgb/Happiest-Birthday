@@ -6,6 +6,48 @@
  * ═══════════════════════════════════════════════════════════════
  */
 
+/* ─── Atmospheric Photo Backgrounds on Small Screens ──────────
+   On phones the photo backdrops sit much closer to the text (less
+   room to breathe than on desktop), so they're toned down further and
+   the slow zoom/pan drift is turned off — calmer and a little lighter
+   on battery/GPU for the same reason. Placed before the first
+   max-width block so later, more specific mobile rules can still win
+   if ever needed. */
+@media (max-width: 767px) {
+  /* transform:scale(1) — matches the resting (0%) Ken Burns frame, i.e.
+     fully "contain"-fitted with nothing cropped, since mobile also
+     turns the drift animation off entirely below. */
+  #chapter-6::before {
+    opacity: 0.4;
+    animation: none;
+    transform: scale(1);
+  }
+
+  #chapter-2::before {
+    opacity: 0.35;
+    animation: none;
+    transform: scale(1);
+  }
+
+  #chapter-5::before {
+    opacity: 0.45;
+    animation: none;
+    transform: scale(1);
+  }
+
+  #chapter-7::before {
+    opacity: 0.5;
+    animation: none;
+    transform: scale(1);
+  }
+
+  #chapter-9::before {
+    opacity: 0.58;
+    animation: none;
+    transform: scale(1);
+  }
+}
+
 /* ─── Small Mobile (< 480px) ──────────────────────────────── */
 @media (max-width: 479px) {
   .chapter {

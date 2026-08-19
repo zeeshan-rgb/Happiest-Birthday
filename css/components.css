@@ -35,6 +35,19 @@
   color: #E63946;
   margin-bottom: var(--space-lg);
   text-shadow: 0 4px 20px rgba(230, 57, 70, 0.15);
+  /* Hidden until the Great Vibes webfont is confirmed loaded (JS adds
+     html.fonts-ready — see the top of bundle.js). Without this, the very
+     first paint of the page — before the Google Font has downloaded —
+     falls back to the browser's generic "cursive" font (Comic Sans MS on
+     Windows), which looks like a completely different, off-brand site
+     for the split second before the swap happens. Fading in only once
+     the real script font is ready avoids that mismatched flash. */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+html.fonts-ready .loading-title {
+  opacity: 1;
 }
 
 .loading-bar-container {

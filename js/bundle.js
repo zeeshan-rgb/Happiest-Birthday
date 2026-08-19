@@ -9,6 +9,24 @@
 (function() {
   'use strict';
 
+  // ─── Webfont-Ready Flag ────────────────────────────────────────
+  // Marks <html class="fonts-ready"> once the Great Vibes/Cormorant
+  // Garamond webfonts are actually loaded, so CSS (see .loading-title in
+  // components.css) can hold the loading-screen title hidden until then
+  // instead of briefly flashing the browser's generic cursive fallback.
+  // A 1.2s safety timeout guarantees the title still appears even if
+  // the Font Loading API is unsupported or document.fonts.ready never
+  // settles, so this can only ever delay the title, never hide it.
+  (function markFontsReady() {
+    var reveal = function() { document.documentElement.classList.add('fonts-ready'); };
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(reveal).catch(reveal);
+    } else {
+      reveal();
+    }
+    setTimeout(reveal, 1200);
+  })();
+
   // ─── Math Utilities ──────────────────────────────────────────
   function lerp(start, end, amt) { return (1 - amt) * start + amt * end; }
   function clamp(val, min, max) { return Math.min(Math.max(val, min), max); }
@@ -147,22 +165,76 @@
   function moonSvg() {
     // Moonlight silver/cream/grey palette (was pink) to match the fixed
     // .moon-3d CSS background — the two layers stack on top of each other.
+    // Replaces the old flat 3-circle version: feTurbulence lays down fine
+    // regolith grain, a scatter of soft maria (the real moon's dark
+    // "seas") plus crisp rimmed craters and a Tycho-style ray crater give
+    // it an actual textured, photographic read instead of a plain grey
+    // ball, and a radial terminator gradient shades one edge so it still
+    // reads as a lit sphere rather than a flat disc.
     return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="moon-gradient" cx="40%" cy="40%" r="50%">
+        <radialGradient id="moon-gradient" cx="38%" cy="35%" r="55%">
           <stop offset="0%" stop-color="#FFFFFF" />
-          <stop offset="45%" stop-color="#EDEAE0" />
-          <stop offset="100%" stop-color="#B7B09A" />
+          <stop offset="40%" stop-color="#F0EDE3" />
+          <stop offset="70%" stop-color="#D6D0BC" />
+          <stop offset="100%" stop-color="#A39C82" />
+        </radialGradient>
+        <radialGradient id="moon-terminator" cx="72%" cy="68%" r="62%">
+          <stop offset="0%" stop-color="#4A4436" stop-opacity="0" />
+          <stop offset="68%" stop-color="#4A4436" stop-opacity="0" />
+          <stop offset="100%" stop-color="#403A2E" stop-opacity="0.45" />
         </radialGradient>
         <filter id="moon-glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="6" result="blur" />
           <feComposite in="SourceGraphic" in2="blur" operator="over" />
         </filter>
+        <filter id="moon-texture" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="4" seed="7" result="noise" />
+          <feColorMatrix in="noise" type="matrix" values="
+            0 0 0 0 0.53
+            0 0 0 0 0.50
+            0 0 0 0 0.42
+            0 0 0 0.55 0" />
+        </filter>
+        <clipPath id="moon-clip">
+          <circle cx="50" cy="50" r="40" />
+        </clipPath>
       </defs>
+
       <circle cx="50" cy="50" r="40" fill="url(#moon-gradient)" filter="url(#moon-glow)" />
-      <circle cx="40" cy="38" r="8" fill="#C9C3B0" opacity="0.35" />
-      <circle cx="62" cy="48" r="6" fill="#C9C3B0" opacity="0.3" />
-      <circle cx="48" cy="62" r="10" fill="#C9C3B0" opacity="0.25" />
+
+      <g clip-path="url(#moon-clip)">
+        <rect x="10" y="10" width="80" height="80" filter="url(#moon-texture)" opacity="0.5" />
+
+        <!-- broad maria, loosely echoing the real near-side face -->
+        <ellipse cx="38" cy="34" rx="13" ry="10" fill="#9C9478" opacity="0.32" />
+        <ellipse cx="58" cy="29" rx="9" ry="7" fill="#9C9478" opacity="0.26" />
+        <ellipse cx="63" cy="46" rx="12" ry="9" fill="#948C70" opacity="0.3" />
+        <ellipse cx="39" cy="60" rx="10" ry="8" fill="#948C70" opacity="0.24" />
+        <ellipse cx="56" cy="67" rx="8" ry="6" fill="#9C9478" opacity="0.22" />
+
+        <!-- crisp rimmed craters -->
+        <circle cx="29" cy="48" r="4" fill="#8A8266" opacity="0.28" />
+        <circle cx="29" cy="48" r="4.6" fill="none" stroke="#FFFFFF" stroke-width="0.4" opacity="0.25" />
+        <circle cx="67" cy="60" r="5.5" fill="#8A8266" opacity="0.3" />
+        <circle cx="67" cy="60" r="6.2" fill="none" stroke="#FFFFFF" stroke-width="0.5" opacity="0.3" />
+        <circle cx="48" cy="73" r="3" fill="#8A8266" opacity="0.3" />
+        <circle cx="23" cy="33" r="2.4" fill="#8A8266" opacity="0.25" />
+        <circle cx="71" cy="37" r="2" fill="#8A8266" opacity="0.22" />
+
+        <!-- bright ray crater, Tycho-style -->
+        <circle cx="45" cy="79" r="2.6" fill="#F4F1E6" opacity="0.5" />
+        <g stroke="#F4F1E6" stroke-width="0.35" opacity="0.22">
+          <line x1="45" y1="79" x2="37" y2="89" />
+          <line x1="45" y1="79" x2="53" y2="91" />
+          <line x1="45" y1="79" x2="33" y2="77" />
+          <line x1="45" y1="79" x2="57" y2="81" />
+          <line x1="45" y1="79" x2="43" y2="67" />
+        </g>
+
+        <!-- soft terminator shading so the disc still reads as a lit sphere -->
+        <circle cx="50" cy="50" r="40" fill="url(#moon-terminator)" />
+      </g>
     </svg>`;
   }
 
@@ -372,7 +444,7 @@
             instruction: "Click each of the 18 hearts to reveal a special compliment for Maheen & Juveria",
             compliments: [
               "1. Maheen, your smile is brighter than any morning sun ☀️",
-              "2. Juveria, your gentle heart brings peace to everyone ❤️",
+              "2. Juveria, your gentle heart brings peace to me ❤️",
               "3. Maheen, your eyes hold a universe of kindness and beauty ✨",
               "4. Juveria, your laughter is the sweetest melody in the world 🎶",
               "5. Maheen, you possess a grace and elegance that is truly rare 🌹",
@@ -383,12 +455,12 @@
               "10. Juveria, your wisdom and gentle words inspire everyone 💌",
               "11. Maheen, you are braver, stronger, and smarter than you know 🌟",
               "12. Juveria, your heart is made of pure sweetness and gold 💝",
-              "13. Maheen, you light up the darkest days with your presence 🕯️",
-              "14. Juveria, you are a true blessing in the lives of those you touch 👑",
+              "13. Maheen, you light up my darkest days with your presence 🕯️",
+              "14. Juveria, I wonder if you've ever felt how much you mean to me 💭",
               "15. Maheen, your creativity and vision make the world prettier 🎨",
               "16. Juveria, your positivity is like a warm ray of sunshine 🌈",
               "17. Maheen, your genuine soul is loved beyond words 💕",
-              "18. Juveria & Maheen, you are simply unforgettable in every way 🎂"
+              "18. Maheen, you are simply unforgettable in every way 🎂"
             ]
           },
           chapter7: {
@@ -413,17 +485,17 @@
           chapter10: {
             title: "Forever Yours, Maheen",
             letterContent: [
-              "Dearest Maheen Juveria,",
+              "Dearest Maheen,",
               "",
               "If I could gather every star in the night sky, they still wouldn't be enough to spell out how truly special you are.",
               "",
-              "Maheen, you are not just a person—you are a sweet feeling. The kind that fills every heart with warmth and pure joy.",
+              "Maheen, you are not just a person—you are a sweet feeling. The kind that fills my heart with warmth and pure joy.",
               "",
               "Juveria, on this day, the day the universe decided to gift the world with your presence, I want you to know:",
               "",
               "You are loved. Deeply. Completely. Unconditionally.",
               "",
-              "Happy Birthday, Maheen Juveria! May this year bring you every dream your beautiful heart can hold.",
+              "Happy Birthday, Maheen! May this year bring you every dream your beautiful heart can hold.",
               "",
               "With all the love in every heart,",
               "Forever Yours ♡"
@@ -1023,6 +1095,19 @@
       }
 
       const pages = this.content.getChapter('chapter5').pages ?? [];
+
+      // Nothing on screen told visitors there was more than one letter —
+      // easy to open the first envelope, read it, and never notice
+      // "Next" reveals the rest of the set. One line above the envelope
+      // spells it out up front.
+      if (!$('#envelope-instruction')) {
+        const instruction = document.createElement('p');
+        instruction.id = 'envelope-instruction';
+        instruction.className = 'envelope-instruction';
+        instruction.textContent = `💌 ${pages.length || 'several'} love notes are tucked in here — open one, then tap Next to read the rest 💌`;
+        carousel.insertAdjacentElement('beforebegin', instruction);
+      }
+
       let currentPage = 0;
       // Once you've opened the very first envelope, treat the rest of the
       // set as an already-open deck: Next/Prev just flips to the next
